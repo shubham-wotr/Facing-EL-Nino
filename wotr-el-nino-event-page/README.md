@@ -19,7 +19,7 @@ All content, sections, the India map, state data, charts, colours and layout. `c
 ## Still open (unchanged from the draft)
 
 - Pending figures shown in yellow (`span.pend`) in the Preamble.
-- Instagram and LinkedIn cards are placeholders for live feeds.
+- Instagram and LinkedIn cards show WOTR's six latest posts as a 3 × 2 photo grid, like an Instagram profile, built from the platforms' official embeds (`js/feeds.js`). Each tile opens its post. The post list is a snapshot from 15 Dec 2026: add new post IDs at the top of `WOTR_FEEDS` in `js/feeds.js`, or paste a live-feed widget's embed code (Behold, Elfsight, SociableKIT, Juicer...) into its `widget` field so the card updates by itself.
 - The subscribe form is not connected to a mailing tool yet.
 - Field photo slots in "WOTR's action" show captions only.
 - When hosting, set `og:image` to the full URL of `img/banner.jpg` so link previews show the banner.

@@ -485,6 +485,16 @@ section{padding:80px 0}
 .feed-h span{font-size:14px;color:var(--ink-3)}
 .feed-body{min-height:220px;display:grid;place-items:center;text-align:center;padding:24px;background:var(--teal-wash);font-size:15px;color:var(--ink-2)}
 .feed-body small{display:block;margin-top:8px;font-size:13px;color:var(--ink-3);max-width:34ch}
+.feed-body.live{display:flex;flex-direction:column;align-items:stretch;place-items:initial;text-align:left;padding:0;min-height:0;flex:1;background:#fff}
+.feed-grid{list-style:none;margin:0;padding:4px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#fff;--s:.4}
+.feed-tile{position:relative;aspect-ratio:var(--ratio);overflow:hidden;background:var(--line)}
+.feed-tile iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;transform:scale(var(--s)) translateY(var(--top));pointer-events:none;background:#fff}
+.feed-tile a{position:absolute;inset:0;z-index:1;transition:background .15s}
+.feed-tile a:hover{background:rgba(18,48,46,.28)}
+.feed-tile a:focus-visible{outline:3px solid var(--teal-2);outline-offset:-3px}
+.feed-widget{padding:16px;min-height:220px}
+.feed-more{display:block;margin-top:auto;padding:14px 18px;border-top:1px solid var(--line);background:#fff;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;text-align:center}
+.feed-more:hover,.feed-more:focus-visible{text-decoration:underline}
 .family b.dk{background:var(--teal-deep);padding:3px 12px}
 .family b.tr{background:transparent;padding:0 6px 0 0}
 .family b.tr img{height:36px}
@@ -617,14 +627,15 @@ section[id],footer[id]{scroll-margin-top:calc(var(--navh,0px) + 12px)}
   .sitehdr .sh-menu{display:none}
 }
 @media (prefers-reduced-motion:reduce){.fmenu,.fmenu a span,.fmenu a i{transition:none}}
-/* menu labels (Dec 15): all slide out on hover; always shown on wide screens */
+/* menu labels (Dec 15): active section label stays shown while scrolling; all slide out on hover; always shown on wide screens */
 @media (min-width:861px){
+  .fmenu a.on span{opacity:1;transform:none}
   .fmenu ol:hover a span,.fmenu ol:focus-within a span{opacity:1;transform:none;background:#fff;color:var(--teal);border:1px solid var(--line)}
   .fmenu ol:hover a.on span,.fmenu ol:focus-within a.on span,.fmenu a:hover span,.fmenu a:focus-visible span{background:var(--teal);color:#fff;border-color:var(--teal)}
 }
 @media (min-width:1500px){
   .fmenu a span{opacity:1;transform:none;background:transparent;box-shadow:none;border:1px solid transparent;color:var(--teal-2);font-size:12.5px;padding:3px 10px}
-  .fmenu a.on span{color:var(--teal);font-weight:700}
+  .fmenu a.on span{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700;box-shadow:0 4px 14px rgba(18,48,46,.18)}
 }
 
 

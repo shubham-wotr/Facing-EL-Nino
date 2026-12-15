@@ -16,7 +16,7 @@ Open `index.html` in a browser to preview. Fonts (Outfit, Inter, Caveat) load fr
 ## Stand-ins to replace on the live site
 
 1. **Site header:** `div.sitehdr` near the top is only a stand-in for wotr.org's fixed header. Remove it and point `navh()` in `js/main2.js` at the real header, so section links stop below it.
-2. **Follow section:** the Instagram and LinkedIn cards are mock-ups linking to WOTR's profiles. Replace them with the platforms' official post embeds or a feed plugin.
+2. **Follow section:** Instagram and LinkedIn cards show WOTR's six latest posts as a 3 × 2 photo grid, like an Instagram profile, built from the platforms' official embeds (`js/feeds.js`). Each tile opens its post. The post list is a snapshot from 15 Dec 2026: add new post IDs at the top of `WOTR_FEEDS` in `js/feeds.js`, or paste a live-feed widget's embed code (Behold, Elfsight, SociableKIT, Juicer...) into its `widget` field so the card updates by itself.
 3. **Subscribe form:** not connected (`onsubmit="return false"`). Hook it to WOTR's newsletter or mailing tool.
 4. **Field photos:** three photo slots in WOTR's action (`figure.st-photo`) show caption text only. Photos to come from WOTR.
 5. **Pending figures:** text highlighted with `span.pend` in the Preamble (article counts, radio broadcasts, participant feedback, other states) still needs final numbers. Remove the `.pend` styling once filled.
