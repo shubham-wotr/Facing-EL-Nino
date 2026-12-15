@@ -1,0 +1,48 @@
+/* Event-page polish layer. Loaded after style.css; style.css is untouched. */
+
+/* ---- Event header (replaces the wotr.org placeholder, keeps .sitehdr so navh() still works) ---- */
+.sitehdr{background:rgba(12,58,55,.97);backdrop-filter:saturate(140%) blur(8px);-webkit-backdrop-filter:saturate(140%) blur(8px);box-shadow:0 1px 0 rgba(255,255,255,.06),0 6px 20px rgba(0,0,0,.12)}
+.sitehdr .wrap.eh{display:flex;align-items:center;gap:12px 24px;padding-top:10px;padding-bottom:10px;flex-wrap:nowrap}
+.eh-brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;min-width:0}
+.eh-brand img{height:34px;width:auto;flex:0 0 auto}
+.eh-brand .eh-sep{width:1px;height:28px;background:rgba(255,255,255,.25);flex:0 0 auto}
+.eh-brand .eh-title{font-family:var(--head);font-weight:700;font-size:16px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eh-brand .eh-title small{display:block;font-family:var(--body);font-weight:500;font-size:12px;color:var(--yellow-l);letter-spacing:.2px}
+.eh-nav{display:flex;gap:4px;margin-left:auto}
+.eh-nav a{color:#fff;opacity:.88;text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;transition:background .2s,opacity .2s}
+.eh-nav a:hover{opacity:1;background:rgba(255,255,255,.1)}
+.eh-cta{display:flex;gap:8px;flex:0 0 auto}
+.eh-cta a{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s}
+.eh-cta .y{background:var(--yellow);color:var(--teal-deep)}
+.eh-cta .y:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(253,195,49,.35)}
+.eh-cta .o{color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.eh-cta .o:hover{background:rgba(255,255,255,.1)}
+@media (max-width:1080px){.eh-nav{display:none}.eh-cta{margin-left:auto}}
+@media (max-width:640px){
+  .eh-brand .eh-sep,.eh-cta .o{display:none}
+  .eh-brand img{height:28px}
+  .eh-brand .eh-title{font-size:14px}
+}
+@media (max-width:420px){.eh-brand .eh-title small{display:none}}
+
+/* ---- Release badge in the hero ---- */
+.hero .ev-date{display:inline-flex;align-items:center;gap:8px;margin-left:10px;font-size:13px;font-weight:600;color:var(--ink);vertical-align:middle}
+.hero .ev-date::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.6}
+
+/* ---- Small finishing touches ---- */
+::selection{background:var(--yellow-l);color:var(--ink)}
+.btn{transition:transform .15s ease,box-shadow .2s ease,filter .2s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(18,48,46,.16)}
+.btn:active{transform:none}
+.foot-copy{border-top:1px solid rgba(255,255,255,.08)}
+.foot-copy .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:16px;padding-bottom:20px;font-size:12px;color:rgba(246,231,190,.75)}
+.foot-copy a{color:var(--yellow-l);text-decoration:none}
+.foot-copy a:hover{text-decoration:underline}
+
+@media (prefers-reduced-motion:reduce){.btn,.eh-cta a,.eh-nav a{transition:none}.btn:hover,.eh-cta .y:hover{transform:none}}
+
+@media print{
+  .sitehdr,.fmenu,.sub,.hero-edge{display:none!important}
+  .js .reveal{opacity:1!important;transform:none!important}
+  section{padding:32px 0}
+}
