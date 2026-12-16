@@ -627,15 +627,10 @@ section[id],footer[id]{scroll-margin-top:calc(var(--navh,0px) + 12px)}
   .sitehdr .sh-menu{display:none}
 }
 @media (prefers-reduced-motion:reduce){.fmenu,.fmenu a span,.fmenu a i{transition:none}}
-/* menu labels (Dec 15): active section label stays shown while scrolling; all slide out on hover; always shown on wide screens */
+/* menu labels: names appear only on hover/focus (not while scrolling); the active dot still marks the current section */
 @media (min-width:861px){
-  .fmenu a.on span{opacity:1;transform:none}
   .fmenu ol:hover a span,.fmenu ol:focus-within a span{opacity:1;transform:none;background:#fff;color:var(--teal);border:1px solid var(--line)}
   .fmenu ol:hover a.on span,.fmenu ol:focus-within a.on span,.fmenu a:hover span,.fmenu a:focus-visible span{background:var(--teal);color:#fff;border-color:var(--teal)}
-}
-@media (min-width:1500px){
-  .fmenu a span{opacity:1;transform:none;background:transparent;box-shadow:none;border:1px solid transparent;color:var(--teal-2);font-size:12.5px;padding:3px 10px}
-  .fmenu a.on span{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700;box-shadow:0 4px 14px rgba(18,48,46,.18)}
 }
 
 
