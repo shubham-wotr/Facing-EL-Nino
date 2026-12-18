@@ -1,38 +1,27 @@
 # Facing El Niño 2026–27: event page
 
-A standalone, ready-to-host version of the design draft in `../wotr-el-nino-2026-27-page/`.
+A standalone, ready-to-host version of the design draft in `../New design/wotr-el-nino-2026-27-page/` (draft of 18 December 2026).
 Open `index.html` in a browser, or upload the whole folder to any static host.
 
 ## What is the same as the draft
 
-All content, sections, the India map, state data, charts, colours and layout. `css/style.css`, `js/main1.js`, `js/main2.js` and everything in `img/` are byte-for-byte copies.
+All content, sections, the India map, state data, charts, the Pulse section, colours and layout. `js/main1.js` and `js/main2.js` are byte-for-byte copies, and `css/style.css` matches apart from two unused `.family` logo sizes. `img/` holds every image the draft uses, plus `wotr-white.png` for the event header.
 
 ## What was added (polish only)
 
 - `css/event.css`: a separate stylesheet loaded after `style.css`.
-- **Event header:** the dashed wotr.org placeholder header is replaced with a real sticky header (WOTR logo, event title, section links, "wotr.org" and "Stay updated" buttons). It keeps the `.sitehdr` class, so the scripts' header-offset logic works unchanged.
-- **Release date** next to "First release" in the banner: 20 December 2026 · WOTR Foundation Day.
+- **Event header:** the dashed wotr.org placeholder header is replaced with a real sticky header (WOTR logo, event title, section links, "wotr.org" and "Stay updated" buttons). It keeps the `.sitehdr` class, so the scripts' header-offset logic works unchanged. Its links use short forms of the section names: Preparedness, Monsoon Data, On the Ground, Voices, Pulse.
 - **Head tags:** page description, social sharing (Open Graph / Twitter) tags, theme colour and a favicon. The draft-only `claude:search` tag was removed.
-- **Footer:** a copyright line with a "Back to top" link.
 - Button hover feedback, text-selection colour and print styles.
 
-## Design update (16 December 2026)
+## Design update (18 December 2026)
 
-Brought in from the 16 Dec design draft (`../New design/wotr-el-nino-2026-27-page/`):
-- New title, "Facing El Niño 2026–27 and Climate Variability", in the banner, page title and sharing tags.
-- Recropped banner photo (`img/banner.jpg`, 1236×452) and an all-white W-CReS logo in the banner (`img/wcres-white.png`); the dark-backed W-CReS logo now sits in the footer only.
-- New "Stories From The Ground" section (three blog cards and a "More from the season" list), added to the floating menu and the header.
-- "Follow" is renamed "Pulse"; "State climate profiles" is now "Climate By State"; WOTR's action timeline drops the "Chapter n" labels and adds place pins.
-- Floating menu labels are always shown on screens 1500px and wider.
+Brought in from the 18 Dec draft: the Adsare Bk. shramdaan banner with its caption, the banner numbers that count up, the colour logo strip with links to each organisation, the rewritten preamble with the Jalna quote and three shramdaan photos, the updated state rainfall figures, "Work on the Ground" with W-CReS sessions in the chart, "Voices from the Village" as a scrolling row of 11 blog cards with thumbnails, the donor acknowledgement, and "Stay Updated" as a plain section.
 
-The live Instagram and LinkedIn grids (`js/feeds.js`) are kept; the design draft still shows mock-ups there.
+- **Pulse:** now follows the draft: a scrolling row of 8 Instagram photo cards and a list of 15 LinkedIn posts, each linking to the post. This replaces the embedded grid, so `js/feeds.js` was removed. To change a post, edit its link (and its `img/ig-*.jpg` photo) in the Pulse section of `index.html`.
+- The "First release" tag and the release date beside it, the subscribe form and the dark footer with its copyright line are gone, as in the draft.
 
-## Still open (unchanged from the draft)
+## Still open
 
-- Stories From The Ground: each blog card's photo is a placeholder (use the post's featured image from wotr.org), and the first card's summary (marked yellow) still needs checking against the post.
-
-- Pending figures shown in yellow (`span.pend`) in the Preamble.
-- Instagram and LinkedIn cards show WOTR's six latest posts as a 3 × 2 photo grid, like an Instagram profile, built from the platforms' official embeds (`js/feeds.js`). Each tile opens its post. The post list is a snapshot from 15 Dec 2026: add new post IDs at the top of `WOTR_FEEDS` in `js/feeds.js`, or paste a live-feed widget's embed code (Behold, Elfsight, SociableKIT, Juicer...) into its `widget` field so the card updates by itself.
-- The subscribe form is not connected to a mailing tool yet.
-- Field photo slots in "WOTR's action" show captions only.
-- When hosting, set `og:image` to the full URL of `img/banner.jpg` so link previews show the banner.
+- When hosting, set `og:image` to the full URL of `img/banner-adsare.jpg` so link previews show the banner.
+- Blog and Instagram thumbnails are small images; on the live site they can be swapped for the posts' own full-size images.

@@ -1,25 +1,25 @@
 (function(){
-  var M=[{m:'April',w:10,s:0,wp:332,sp:0,st:['Maharashtra','Karnataka','Chhattisgarh','Odisha']},
-         {m:'May',w:53,s:224,wp:1775,sp:6790,st:['Jharkhand','Madhya Pradesh']},
-         {m:'June',w:116,s:18,wp:3542,sp:389,st:['Telangana','Rajasthan']},
-         {m:'July',w:148,s:34,wp:3974,sp:1078,st:[]},
-         {m:'August',w:143,s:3,wp:3732,sp:80,st:['Andhra Pradesh']},
-         {m:'September',w:183,s:1,wp:4414,sp:26,st:[]}];
+  var M=[{m:'April',w:10,c:0,s:0,wp:332,cp:0,sp:0,st:['Maharashtra','Karnataka','Chhattisgarh','Odisha']},
+         {m:'May',w:49,c:6,s:224,wp:1490,cp:435,sp:6790,st:['Jharkhand','Madhya Pradesh']},
+         {m:'June',w:109,c:7,s:18,wp:3187,cp:355,sp:389,st:['Telangana','Rajasthan']},
+         {m:'July',w:148,c:8,s:34,wp:3974,cp:160,sp:1078,st:[]},
+         {m:'August',w:143,c:8,s:3,wp:3732,cp:140,sp:80,st:['Andhra Pradesh']},
+         {m:'September',w:183,c:10,s:1,wp:4414,cp:235,sp:26,st:[]}];
   var bars=document.getElementById('stBars'); if(!bars) return;
   function navh(){var n=document.querySelector('.sitehdr');document.documentElement.style.setProperty('--navh',(n?n.offsetHeight:0)+'px')}
   navh(); window.addEventListener('resize',navh);
   var chs=document.querySelectorAll('.st-ch'), sts=document.getElementById('stStates');
-  var max=0; M.forEach(function(x){max=Math.max(max,x.w+x.s)});
+  var max=0; M.forEach(function(x){max=Math.max(max,x.w+x.c+x.s)});
   M.forEach(function(x,i){
     var b=document.createElement('button'); b.className='st-bar'; b.type='button';
-    b.setAttribute('aria-label',x.m+': '+(x.w+x.s)+' sessions');
+    b.setAttribute('aria-label',x.m+': '+(x.w+x.c+x.s)+' sessions');
     var h=function(v){return (v/max*100).toFixed(1)+'%'};
-    b.innerHTML=(x.s?'<span class="s" style="height:'+h(x.s)+'"></span>':'')+'<span class="w" style="height:'+h(x.w)+'"></span><em>'+x.m.slice(0,3)+'</em>';
+    b.innerHTML=(x.s?'<span class="s" style="height:'+h(x.s)+'"></span>':'')+(x.c?'<span class="c" style="height:'+h(x.c)+'"></span>':'')+'<span class="w" style="height:'+h(x.w)+'"></span><em>'+(x.lab||x.m.slice(0,3))+'</em>';
     b.addEventListener('click',function(){chs[i]&&chs[i].scrollIntoView({behavior:'smooth',block:'center'})});
     bars.appendChild(b);
     x.st.forEach(function(s){var e=document.createElement('span');e.textContent=s;e.setAttribute('data-i',i);sts.appendChild(e)});
   });
-  var cumP=[],cumS=[],p=0,s=0; M.forEach(function(x){p+=x.wp+x.sp;s+=x.w+x.s;cumP.push(p);cumS.push(s)});
+  var cumP=[],cumS=[],p=0,s=0; M.forEach(function(x){p+=x.wp+x.cp+x.sp;s+=x.w+x.c+x.s;cumP.push(p);cumS.push(s)});
   var elP=document.getElementById('stPeople'),elS=document.getElementById('stSess'),elW=document.getElementById('stWhen');
   var shownP=cumP[0],shownS=cumS[0],cur=-1,raf=null;
   var fmt=function(v){return Math.round(v).toLocaleString('en-IN')};
@@ -79,4 +79,38 @@
   window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true});
   window.addEventListener('resize',upd);
   upd();
+})();
+/* banner numbers count-up (17 Dec) */
+  (function(){
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var els=document.querySelectorAll('.hs-n b[data-n]'), t0=null, dur=1400;
+    els.forEach(function(el){ el.style.minWidth=el.offsetWidth+'px'; });
+    function step(t){ if(t0===null) t0=t; var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+      els.forEach(function(el){ el.textContent=Math.round(+el.dataset.n*e).toLocaleString('en-US'); });
+      if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  })();
+
+/* Stories: one pane with arrows (17 Dec) */
+(function(){
+  var box=document.querySelector('#stories .blogs-wrap');if(!box)return;
+  var tr=box.querySelector('.blogs'),bs=box.querySelectorAll('.bs-btn');
+  function step(){var c=tr.querySelector('.blog');return c?c.getBoundingClientRect().width+24:tr.clientWidth;}
+  function upd(){var max=tr.scrollWidth-tr.clientWidth-2;bs[0].disabled=tr.scrollLeft<=2;bs[1].disabled=tr.scrollLeft>=max;}
+  bs.forEach(function(b){b.addEventListener('click',function(){tr.scrollBy({left:step()*(+b.dataset.dir),behavior:'smooth'});});});
+  tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();tr.scrollBy({left:step()*(e.key==='ArrowRight'?1:-1),behavior:'smooth'});}});
+  tr.addEventListener('scroll',function(){window.requestAnimationFrame(upd);},{passive:true});
+  window.addEventListener('resize',upd);upd();
+})();
+
+/* Instagram thumbnails row (17 Dec) */
+(function(){
+  var box=document.querySelector('.ig-wrap');if(!box)return;
+  var tr=box.querySelector('.ig-row'),bs=box.querySelectorAll('.ig-btn');
+  function step(){var c=tr.querySelector('.ig');return c?c.getBoundingClientRect().width+12:tr.clientWidth;}
+  function upd(){var max=tr.scrollWidth-tr.clientWidth-2;bs[0].disabled=tr.scrollLeft<=2;bs[1].disabled=tr.scrollLeft>=max;}
+  bs.forEach(function(b){b.addEventListener('click',function(){tr.scrollBy({left:step()*(+b.dataset.dir),behavior:'smooth'});});});
+  tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();tr.scrollBy({left:step()*(e.key==='ArrowRight'?1:-1),behavior:'smooth'});}});
+  tr.addEventListener('scroll',function(){window.requestAnimationFrame(upd);},{passive:true});
+  window.addEventListener('resize',upd);upd();
 })();

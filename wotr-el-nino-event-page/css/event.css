@@ -25,19 +25,11 @@
 }
 @media (max-width:420px){.eh-brand .eh-title small{display:none}}
 
-/* ---- Release badge in the hero ---- */
-.hero .ev-date{display:inline-flex;align-items:center;gap:8px;margin-left:10px;font-size:13px;font-weight:600;color:var(--ink);vertical-align:middle}
-.hero .ev-date::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.6}
-
 /* ---- Small finishing touches ---- */
 ::selection{background:var(--yellow-l);color:var(--ink)}
 .btn{transition:transform .15s ease,box-shadow .2s ease,filter .2s ease}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(18,48,46,.16)}
 .btn:active{transform:none}
-.foot-copy{border-top:1px solid rgba(255,255,255,.08)}
-.foot-copy .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:16px;padding-bottom:20px;font-size:12px;color:rgba(246,231,190,.75)}
-.foot-copy a{color:var(--yellow-l);text-decoration:none}
-.foot-copy a:hover{text-decoration:underline}
 
 @media (prefers-reduced-motion:reduce){.btn,.eh-cta a,.eh-nav a{transition:none}.btn:hover,.eh-cta .y:hover{transform:none}}
 
