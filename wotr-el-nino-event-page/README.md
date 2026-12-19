@@ -1,6 +1,6 @@
 # Facing El Niño 2026–27: event page
 
-A standalone, ready-to-host version of the design draft in `../New design/wotr-el-nino-2026-27-page/` (draft of 19 December 2026).
+A standalone, ready-to-host version of the design draft in `../New design/wotr-el-nino-2026-27-page/` (draft of 19 December 2026, latest revision with combined WOTR and SIED reach figures).
 Open `index.html` in a browser, or upload the whole folder to any static host.
 
 ## What is the same as the draft
