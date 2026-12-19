@@ -1,0 +1,33 @@
+<!-- El Niño 2026-27 side tab for the wotr.org home page.
+     Replaces the yellow "Case Studies" tab on the right edge.
+     Same size, colours and position as that tab. The text uses the site's own font.
+     Change the href to the El Niño page's final address before going live. -->
+<a class="wotr-elnino-tab" href="https://wotr.org/el-nino-2026-27/" aria-label="El Niño 2026–27: how our communities faced the season">
+  <svg class="wotr-elnino-tab__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.95 12.65a4 4 0 0 0-5.93-4.13"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>
+  <span class="wotr-elnino-tab__title">El Niño</span>
+  <span class="wotr-elnino-tab__year">2026–27</span>
+</a>
+
+<style>
+.wotr-elnino-tab{
+  position:fixed; right:0; top:50%; transform:translateY(-50%); z-index:999;
+  width:112px; padding:12px 8px 11px;
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  background:#FFC331; color:#0E4F4B;
+  border-radius:12px 0 0 12px;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);
+  font-family:inherit; text-decoration:none; text-align:center; line-height:1.15;
+  transition:background-color .2s ease, padding-right .2s ease;
+}
+.wotr-elnino-tab:hover,.wotr-elnino-tab:focus-visible{background:#FFD25E; padding-right:14px}
+.wotr-elnino-tab:focus-visible{outline:3px solid #0E4F4B; outline-offset:2px}
+.wotr-elnino-tab__icon{width:30px; height:30px; margin-bottom:4px}
+.wotr-elnino-tab__title{font-size:16px; font-weight:700}
+.wotr-elnino-tab__year{font-size:13px; font-weight:600}
+@media (max-width:767px){
+  .wotr-elnino-tab{width:84px; padding:9px 6px 8px}
+  .wotr-elnino-tab__icon{width:24px; height:24px; margin-bottom:2px}
+  .wotr-elnino-tab__title{font-size:14px}
+  .wotr-elnino-tab__year{font-size:11px}
+}
+</style>

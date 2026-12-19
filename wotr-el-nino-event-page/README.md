@@ -1,6 +1,6 @@
 # Facing El Niño 2026–27: event page
 
-A standalone, ready-to-host version of the design draft in `../New design/wotr-el-nino-2026-27-page/` (draft of 18 December 2026).
+A standalone, ready-to-host version of the design draft in `../New design/wotr-el-nino-2026-27-page/` (draft of 19 December 2026).
 Open `index.html` in a browser, or upload the whole folder to any static host.
 
 ## What is the same as the draft
@@ -20,6 +20,12 @@ Brought in from the 18 Dec draft: the Adsare Bk. shramdaan banner with its capti
 
 - **Pulse:** now follows the draft: a scrolling row of 8 Instagram photo cards and a list of 15 LinkedIn posts, each linking to the post. This replaces the embedded grid, so `js/feeds.js` was removed. To change a post, edit its link (and its `img/ig-*.jpg` photo) in the Pulse section of `index.html`.
 - The "First release" tag and the release date beside it, the subscribe form and the dark footer with its copyright line are gone, as in the draft.
+
+## Design update (19 December 2026)
+
+Brought in from the 19 Dec draft: clicking a state now zooms the map to it and shows its intervention districts in green, with an "All of India" button to zoom back out; LinkedIn in Pulse is now a scrolling row of photo cards (`img/li-*.jpg`) like Instagram; the banner's "Outreach" figures and the preamble's village counts; "focus districts" renamed "intervention districts" and clearer district wording in the rainfall panel; a fourth series in the Work on the Ground chart; blog cards in date order with dates shown; and a longer acknowledgement thanking donors, partners, governments, staff and community members.
+
+The draft's `landing-card/` folder (a home-page tab for wotr.org) is a separate piece and is not part of this page.
 
 ## Still open
 

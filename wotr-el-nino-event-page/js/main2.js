@@ -1,25 +1,25 @@
 (function(){
-  var M=[{m:'April',w:10,c:0,s:0,wp:332,cp:0,sp:0,st:['Maharashtra','Karnataka','Chhattisgarh','Odisha']},
-         {m:'May',w:49,c:6,s:224,wp:1490,cp:435,sp:6790,st:['Jharkhand','Madhya Pradesh']},
-         {m:'June',w:109,c:7,s:18,wp:3187,cp:355,sp:389,st:['Telangana','Rajasthan']},
-         {m:'July',w:148,c:8,s:34,wp:3974,cp:160,sp:1078,st:[]},
-         {m:'August',w:143,c:8,s:3,wp:3732,cp:140,sp:80,st:['Andhra Pradesh']},
-         {m:'September',w:183,c:10,s:1,wp:4414,cp:235,sp:26,st:[]}];
+  var M=[{m:'April',w:10,c:0,s:0,a:2,wp:332,cp:0,sp:0,ap:646,st:['Maharashtra','Karnataka','Chhattisgarh','Odisha']},
+         {m:'May',w:49,c:6,s:224,a:1,wp:1490,cp:435,sp:6790,ap:30,st:['Jharkhand','Madhya Pradesh']},
+         {m:'June',w:109,c:7,s:18,a:1,wp:3187,cp:355,sp:389,ap:750,st:['Telangana','Rajasthan']},
+         {m:'July',w:148,c:8,s:34,a:0,wp:3974,cp:160,sp:1078,ap:0,st:[]},
+         {m:'August',w:143,c:8,s:3,a:0,wp:3732,cp:140,sp:80,ap:0,st:['Andhra Pradesh']},
+         {m:'September',w:183,c:10,s:1,a:1,wp:4414,cp:235,sp:26,ap:15,st:[]}];
   var bars=document.getElementById('stBars'); if(!bars) return;
   function navh(){var n=document.querySelector('.sitehdr');document.documentElement.style.setProperty('--navh',(n?n.offsetHeight:0)+'px')}
   navh(); window.addEventListener('resize',navh);
   var chs=document.querySelectorAll('.st-ch'), sts=document.getElementById('stStates');
-  var max=0; M.forEach(function(x){max=Math.max(max,x.w+x.c+x.s)});
+  var max=0; M.forEach(function(x){max=Math.max(max,x.w+x.c+x.s+x.a)});
   M.forEach(function(x,i){
     var b=document.createElement('button'); b.className='st-bar'; b.type='button';
-    b.setAttribute('aria-label',x.m+': '+(x.w+x.c+x.s)+' sessions');
+    b.setAttribute('aria-label',x.m+': '+(x.w+x.c+x.s+x.a)+' sessions');
     var h=function(v){return (v/max*100).toFixed(1)+'%'};
-    b.innerHTML=(x.s?'<span class="s" style="height:'+h(x.s)+'"></span>':'')+(x.c?'<span class="c" style="height:'+h(x.c)+'"></span>':'')+'<span class="w" style="height:'+h(x.w)+'"></span><em>'+(x.lab||x.m.slice(0,3))+'</em>';
+    b.innerHTML=(x.s?'<span class="s" style="height:'+h(x.s)+'"></span>':'')+(x.c?'<span class="c" style="height:'+h(x.c)+'"></span>':'')+(x.a?'<span class="a" style="height:'+h(x.a)+'"></span>':'')+'<span class="w" style="height:'+h(x.w)+'"></span><em>'+(x.lab||x.m.slice(0,3))+'</em>';
     b.addEventListener('click',function(){chs[i]&&chs[i].scrollIntoView({behavior:'smooth',block:'center'})});
     bars.appendChild(b);
     x.st.forEach(function(s){var e=document.createElement('span');e.textContent=s;e.setAttribute('data-i',i);sts.appendChild(e)});
   });
-  var cumP=[],cumS=[],p=0,s=0; M.forEach(function(x){p+=x.wp+x.cp+x.sp;s+=x.w+x.c+x.s;cumP.push(p);cumS.push(s)});
+  var cumP=[],cumS=[],p=0,s=0; M.forEach(function(x){p+=x.wp+x.cp+x.sp+x.ap;s+=x.w+x.c+x.s+x.a;cumP.push(p);cumS.push(s)});
   var elP=document.getElementById('stPeople'),elS=document.getElementById('stSess'),elW=document.getElementById('stWhen');
   var shownP=cumP[0],shownS=cumS[0],cur=-1,raf=null;
   var fmt=function(v){return Math.round(v).toLocaleString('en-IN')};
@@ -103,9 +103,8 @@
   window.addEventListener('resize',upd);upd();
 })();
 
-/* Instagram thumbnails row (17 Dec) */
-(function(){
-  var box=document.querySelector('.ig-wrap');if(!box)return;
+/* Instagram and LinkedIn thumbnail rows (17 Dec; LinkedIn added 18 Dec) */
+document.querySelectorAll('.ig-wrap').forEach(function(box){
   var tr=box.querySelector('.ig-row'),bs=box.querySelectorAll('.ig-btn');
   function step(){var c=tr.querySelector('.ig');return c?c.getBoundingClientRect().width+12:tr.clientWidth;}
   function upd(){var max=tr.scrollWidth-tr.clientWidth-2;bs[0].disabled=tr.scrollLeft<=2;bs[1].disabled=tr.scrollLeft>=max;}
@@ -113,4 +112,4 @@
   tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();tr.scrollBy({left:step()*(e.key==='ArrowRight'?1:-1),behavior:'smooth'});}});
   tr.addEventListener('scroll',function(){window.requestAnimationFrame(upd);},{passive:true});
   window.addEventListener('resize',upd);upd();
-})();
+});

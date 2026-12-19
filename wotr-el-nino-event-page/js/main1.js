@@ -16,7 +16,7 @@
     months:['June','July','August','September'],
     d:{"Ahilyanagar":[-56,31,-79,-76],"Beed":[-39,-18,-86,-62],"Bhandara":[-58,40,-34,-1],"Buldhana":[-12,29,-66,-57],"Chhatrapati Sambhajinagar":[-25,66,-55,-76],"Dharashiv":[-43,-12,-77,-68],"Dhule":[-63,64,-21,-57],"Gadchiroli":[-70,8,-25,18],"Gondia":[-69,31,-18,-3],"Jalna":[-46,-5,-75,-71],"Jalgaon":[-31,44,-31,-48],"Nagpur":[-38,-5,-63,-28],"Nanded":[-33,13,-58,-56],"Nandurbar":[-82,-19,-26,-44],"Nashik":[-53,123,-23,-64],"Palghar":[-66,104,-39,-48],"Pune":[-55,50,-58,-72],"Raigad":[-55,50,-22,-62],"Sangli":[-53,11,-43,-47],"Satara":[-76,4,-56,-84],"Solapur":[-38,-21,-74,-74],"Thane":[-73,54,-34,-57],"Wardha":[-24,-5,-68,-52],"Washim":[-31,23,-73,-69],"Yavatmal":[-34,27,-73,-63]},
     season:{"Solapur":[-54,212],"Beed":[-52,286],"Dharashiv":[-51,297],"Satara":[-48,361],"Ahilyanagar":[-48,286],"Jalna":[-47,327],"Palghar":[11,2860],"Nashik":[10,null],"Raigad":[-5,3194],"Thane":[-10,2317]},
-    notes:["Every focus district started the season with less rain than usual.","July was the good month: 18 of 25 districts got more rain than usual, Nashik more than double.","The rain stopped: all 25 districts were below average, Beed by 86%.","The shortfall continued: 24 of 25 districts were below average. Only Gadchiroli got more than usual."]
+    notes:["Every intervention district started the season with less rain than usual.","July was the good month: 18 of 25 districts got more rain than usual, Nashik more than double.","The rain stopped: all 25 districts were below average, Beed by 86%.","The shortfall continued: 24 of 25 districts were below average. Only Gadchiroli got more than usual."]
   };
   function sgn(v){ return (v>0?'+':v<0?'\u2212':'')+Math.abs(v)+'%'; }
   function tint(v){
@@ -92,16 +92,45 @@
     function fmt(x){ return Math.round(x).toLocaleString('en-IN'); }
     function district(n){
       var v=S.d[n], dep=Math.round(v.dep);
-      var h='<div class="dhead"><b class="'+(v.dep<0?'neg':'pos')+'">'+sgn(dep)+'</b><span>'+v.cat+' · '+fmt(v.mm)+' mm this season against a usual '+fmt(v.ref)+' mm</span></div>';
+      var h='<div class="dhead"><b class="'+(v.dep<0?'neg':'pos')+'">'+sgn(dep)+'</b><span>'+v.cat+' · Rainfall during June–September 2026 was '+fmt(v.mm)+' mm, compared with the 1991–2025 average of '+fmt(v.ref)+' mm.</span></div>';
       h+='<div class="days"><div class="dayrow"><span>Rainy days</span><div class="dd"><i style="width:'+(v.rainy/122*100).toFixed(1)+'%"></i></div><b>'+v.rainy+' rainy · '+v.dry+' dry</b></div></div>';
       if(v.m) h+=mbarsHTML(v.m);
-      h+='<p>The longest run without useful rain in '+n+' was '+v.spell+' days. '+(v.heavy? 'It had '+v.heavy+' heavy-rain day'+(v.heavy>1?'s':'')+' (64.5 mm or more).' : 'It had no heavy-rain days.')+'</p>';
+      var NW=['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
+      var hv=(v.heavy<=10?NW[v.heavy]:String(v.heavy))+(v.heavy==1?' day':' days')+' recorded heavy rainfall (≥64.5 mm).';
+      if(!v.heavy) hv='No day recorded heavy rainfall (≥64.5 mm).';
+      h+='<p>The longest dry spell lasted '+v.spell+' consecutive days. '+hv+'</p>';
       card.innerHTML=h;
     }
     sel.value=S.def; sel.addEventListener('change',function(){ district(sel.value); }); district(S.def);
   }
   var pane = document.getElementById('statePane');
-  function pick(id){
+  var mapSvg=document.querySelector('.map-box svg'), mapBack=document.querySelector('.map-back'), lgIv=document.querySelector('.lg-iv');
+  var BB={"madhya-pradesh": [122.0, 227.2, 301.4, 356.1], "maharashtra": [93.3, 334.9, 262.1, 477.7], "chhattisgarh": [249.3, 288.8, 333.9, 429.2], "odisha": [272.4, 323.2, 397.1, 428.6], "andhra-pradesh": [177.4, 399.7, 341.4, 544.2], "karnataka": [122.6, 414.7, 214.8, 567.1], "telangana": [187.3, 382.0, 270.6, 472.6], "rajasthan": [28.4, 153.2, 208.4, 312.0], "jharkhand": [312.0, 261.4, 406.9, 335.9]}, FULL=[0,0,600,677], curVB=FULL.slice(), anim=null;
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setVB(v){ curVB=v; mapSvg.setAttribute('viewBox', v.map(function(n){return n.toFixed(1);}).join(' ')); }
+  function zoomTo(t){
+    if(anim) cancelAnimationFrame(anim);
+    if(still){ setVB(t); return; }
+    var from=curVB.slice(), t0=null;
+    function step(ts){ if(t0===null) t0=ts; var k=Math.min(1,(ts-t0)/600), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      setVB(from.map(function(f,i){return f+(t[i]-f)*e;})); if(k<1) anim=requestAnimationFrame(step); }
+    anim=requestAnimationFrame(step);
+  }
+  function zoomState(id){
+    var b=BB[id]; if(!b) return;
+    var w=b[2]-b[0], h=b[3]-b[1], pad=Math.max(w,h)*.08;
+    zoomTo([b[0]-pad,b[1]-pad,w+2*pad,h+2*pad]);
+    Array.prototype.forEach.call(mapSvg.querySelectorAll('.dist path'), function(p){ p.classList.toggle('show', p.getAttribute('data-st')===id); });
+    mapBack.hidden=false; lgIv.hidden=!mapSvg.querySelector('.dist path.iv[data-st="'+id+'"]');
+  }
+  function zoomOut(){
+    zoomTo(FULL);
+    Array.prototype.forEach.call(mapSvg.querySelectorAll('.dist path.show'), function(p){ p.classList.remove('show'); });
+    mapBack.hidden=true; lgIv.hidden=true;
+  }
+  mapBack.addEventListener('click', zoomOut);
+  function pick(id, zoom){
+    if(zoom) zoomState(id);
     Array.prototype.forEach.call(pane.querySelectorAll('.pane-body'), function(b){ b.hidden = b.getAttribute('data-st') !== id; });
     pane.classList.remove('wait');
     var bd=pane.querySelector('.pane-body[data-st="'+id+'"]'); if(ST[id]) setupState(bd,ST[id]);
@@ -110,8 +139,8 @@
     Array.prototype.forEach.call(document.querySelectorAll('.st-chips button'), function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-st') === id)); });
   }
   Array.prototype.forEach.call(document.querySelectorAll('.map-box path.w, .st-chips button'), function(el){
-    el.addEventListener('click', function(){ pick(el.getAttribute('data-st')); });
-    el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(el.getAttribute('data-st')); } });
+    el.addEventListener('click', function(){ pick(el.getAttribute('data-st'), true); });
+    el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(el.getAttribute('data-st'), true); } });
   });
   setupMH(pane.querySelector('.pane-body[data-st="maharashtra"]'));
   pick('maharashtra');
