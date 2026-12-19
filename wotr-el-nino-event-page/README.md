@@ -1,6 +1,6 @@
 # Facing El Niño 2026–27: event page
 
-A standalone, ready-to-host version of the design draft in `../New design/wotr-el-nino-2026-27-page/` (draft of 19 December 2026, latest revision with combined WOTR and SIED reach figures).
+A standalone, ready-to-host version of the design draft in `../New design/wotr-el-nino-2026-27-page/` (draft of 19 December 2026, latest revision: final outreach figures, 1,519,305 people and 1,462 villages).
 Open `index.html` in a browser, or upload the whole folder to any static host.
 
 ## What is the same as the draft
@@ -31,3 +31,7 @@ The draft's `landing-card/` folder (a home-page tab for wotr.org) is a separate 
 
 - When hosting, set `og:image` to the full URL of `img/banner-adsare.jpg` so link previews show the banner.
 - Blog and Instagram thumbnails are small images; on the live site they can be swapped for the posts' own full-size images.
+
+## Figures update (19 December 2026, final outreach)
+
+Brought in from the latest design revision: final outreach figures (1,519,305 people; 1,462 villages; SIED and SAMPADA's climate resilient agriculture work in 189 villages, sustainable livelihoods in 478 and women's empowerment, health, sanitation and nutrition in 269, with the villages-by-work bars updated to match). Text changes in the preamble, Work on the Ground and the chart note follow the design.
