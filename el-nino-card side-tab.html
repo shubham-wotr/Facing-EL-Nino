@@ -14,7 +14,7 @@
 
      Change the href to the El Niño page's final address before going live. -->
 <div class="wen" id="wen">
-  <a class="wen__card" href="https://wotr.org/el-nino/" aria-label="Facing El Niño: rolling report. Read here">
+  <a class="wen__card" href="https://wotr.org/el-nino/" aria-label="Facing El-Ni&ntilde;o: Rolling Report. Read here">
     <span class="wen__icon" aria-hidden="true">
       <span class="wen__ring"></span>
       <span class="wen__ring wen__ring--2"></span>
@@ -36,7 +36,7 @@
       </svg>
     </span>
     <span class="wen__text">
-      <span class="wen__title"><span class="wen__shine">Facing El-Niño</span></span>
+      <span class="wen__title"><span class="wen__shine">Facing El-Ni&ntilde;o</span></span>
       <span class="wen__sub" aria-hidden="true"><span class="wen__roll">
         <span>Rolling Report</span>
         <span>Monsoon data by state</span>
@@ -47,7 +47,7 @@
       <span class="wen__cta">Read here<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </span>
   </a>
-  <button class="wen__toggle" type="button" aria-controls="wen" aria-expanded="true" aria-label="Hide the El Niño report card">
+  <button class="wen__toggle" type="button" aria-controls="wen" aria-expanded="true" aria-label="Hide the El Ni&ntilde;o report card">
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 </div>
@@ -58,17 +58,22 @@
   position:fixed; right:0; top:50%; z-index:999;
   transform:translate(0,-50%);
   font-family:inherit; line-height:1.15;
-  animation:wenIn .6s cubic-bezier(.2,.9,.3,1.2) 1.2s both;
+  animation:wenIn .6s cubic-bezier(.2,.9,.3,1.2) 1.2s backwards; /* not "both": a held end frame would block the tucked position */
   transition:transform .35s cubic-bezier(.3,.8,.3,1);
 }
+.wen,.wen *{box-sizing:border-box}
 .wen__card{
-  display:flex; align-items:center; gap:16px; width:320px; padding:14px 18px 14px 16px;
+  position:relative; display:flex; align-items:center; gap:16px; width:354px; padding:14px 18px 14px 16px;
   background:var(--y); color:var(--t); text-decoration:none;
   border-radius:18px 0 0 18px;
   box-shadow:0 10px 30px rgba(10,59,56,.28), 0 2px 6px rgba(10,59,56,.18);
   transition:box-shadow .2s ease, transform .2s ease;
 }
 .wen__card:hover{box-shadow:0 14px 38px rgba(10,59,56,.34), 0 2px 6px rgba(10,59,56,.2); transform:translateX(-4px)}
+/* fills the strip the hover shift would open at the screen edge */
+.wen__card::after{content:""; position:absolute; left:100%; top:0; bottom:0; width:6px; background:var(--y)}
+/* keep the site theme's own link and button hover/focus colours off the card */
+.wen .wen__card:hover,.wen .wen__card:focus{color:var(--t); text-decoration:none}
 .wen__card:focus-visible{outline:3px solid var(--t); outline-offset:3px}
 
 /* animated icon on a teal disc, so the orange and yellow flash pops */
@@ -103,11 +108,12 @@
 .wen__card:hover .wen__cta svg{animation-duration:.7s}
 
 /* hide / show handle */
-.wen__toggle{position:absolute; left:-15px; top:-12px; width:30px; height:30px; padding:0; display:grid; place-items:center;
+.wen .wen__toggle{position:absolute; left:-15px; top:-12px; width:30px; height:30px; padding:0; display:grid; place-items:center;
   border:2px solid #fff; border-radius:50%; background:var(--t); color:#fff; cursor:pointer;
   box-shadow:0 3px 10px rgba(10,59,56,.3); transition:background .2s}
 .wen__toggle svg{width:14px; height:14px}
-.wen__toggle:hover{background:var(--t-2)}
+.wen .wen__toggle:focus{background:var(--t); color:#fff}
+.wen .wen__toggle:hover{background:var(--t-2); color:#fff}
 .wen__toggle:focus-visible{outline:3px solid var(--o); outline-offset:2px}
 .wen.is-min{transform:translate(calc(100% - 30px),-50%)}
 .wen.is-min .wen__toggle{left:auto; right:calc(100% - 30px); top:50%; margin-top:-36px; width:30px; height:72px;
@@ -128,18 +134,18 @@
 @keyframes wenDrift{0%,100%{transform:translateX(0)} 50%{transform:translateX(-2.5px)}}
 
 @media (max-width:767px){
-  .wen__card{width:214px; gap:10px; padding:10px 12px 10px 12px; border-radius:14px 0 0 14px}
+  .wen__card{width:238px; gap:10px; padding:10px 12px 10px 12px; border-radius:14px 0 0 14px}
   .wen__icon{width:54px; height:54px}
   .wen__icon svg{width:38px; height:38px}
   .wen__title{font-size:16px}
   .wen__sub{font-size:11.5px; margin-top:2px}
   .wen__cta{display:none}
-  .wen__toggle{width:26px; height:26px; left:-13px; top:-10px}
+  .wen .wen__toggle{width:26px; height:26px; left:-13px; top:-10px}
 }
 @media (prefers-reduced-motion:reduce){
   .wen,.wen__icon,.wen__ring,.wen__rays,.wen__sun,.wen__cloud,.wen__shine,.wen__roll,.wen__cta svg{animation:none}
   .wen__ring{opacity:0}
-  .wen,.wen__card,.wen__toggle,.wen__cta svg{transition:none}
+  .wen,.wen .wen__card,.wen.is-min .wen__card,.wen .wen__toggle,.wen__cta svg{transition:none}
 }
 </style>
 
@@ -150,10 +156,10 @@
   function set(min){
     box.classList.toggle('is-min',min);
     btn.setAttribute('aria-expanded',String(!min));
-    btn.setAttribute('aria-label',min?'Show the El Niño report card':'Hide the El Niño report card');
+    btn.setAttribute('aria-label',min?'Show the El Ni\u00f1o report card':'Hide the El Ni\u00f1o report card');
     try{sessionStorage.setItem('wenMin',min?'1':'0')}catch(e){}
   }
   try{if(sessionStorage.getItem('wenMin')==='1'){box.style.animation='none';set(true)}}catch(e){}
-  btn.addEventListener('click',function(){set(!box.classList.contains('is-min'))});
+  btn.addEventListener('click',function(){box.style.animation='none';set(!box.classList.contains('is-min'))});
 })();
 </script>
