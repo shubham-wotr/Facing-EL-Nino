@@ -1,0 +1,159 @@
+<!-- "Facing El-Niño: Rolling Report" side card for the wotr.org home page.
+     Replaces the yellow "Case Studies" tab on the right edge.
+
+     How it behaves
+     - A wide, short card: the animated sun icon on the left, the title and link on the right.
+     - Slides in from the right edge a moment after the page loads.
+     - The icon keeps moving: the rays spin, the sun flashes, heat rings pulse out and the cloud drifts.
+     - The text moves too: a band of light sweeps across the title, the second line rolls through
+       the page's sections and back to "Rolling Report", and the arrow beside "Read here" nudges forward.
+     - Fonts come from the wotr.org page it sits on (font-family: inherit).
+     - The small arrow button tucks the card into a slim handle at the edge, so it never
+       blocks the page. It stays tucked for the rest of the visit; one click on the handle opens it again.
+     - On phones it shrinks to a compact card; all motion stops for visitors who turn animation off.
+
+     Change the href to the El Niño page's final address before going live. -->
+<div class="wen" id="wen">
+  <a class="wen__card" href="https://wotr.org/el-nino/" aria-label="Facing El Niño: rolling report. Read here">
+    <span class="wen__icon" aria-hidden="true">
+      <span class="wen__ring"></span>
+      <span class="wen__ring wen__ring--2"></span>
+      <span class="wen__ring wen__ring--3"></span>
+      <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="wenSunFill" cx="40%" cy="35%" r="65%">
+            <stop offset="0" stop-color="#FFE066"/>
+            <stop offset=".55" stop-color="#FD7E14"/>
+            <stop offset="1" stop-color="#E03131"/>
+          </radialGradient>
+        </defs>
+        <g class="wen__rays" stroke="#FFD43B" stroke-width="3.2" stroke-linecap="round">
+          <path d="M20 1.5v5"/><path d="M20 33.5v5"/><path d="M1.5 20h5"/><path d="M33.5 20h5"/>
+          <path d="M6.9 6.9l3.5 3.5"/><path d="M29.6 29.6l3.5 3.5"/><path d="M6.9 33.1l3.5-3.5"/><path d="M29.6 10.4l3.5-3.5"/>
+        </g>
+        <circle class="wen__sun" cx="20" cy="20" r="9" fill="url(#wenSunFill)"/>
+        <path class="wen__cloud" d="M40 44H21a7.5 7.5 0 1 1 7.2-9.8A6 6 0 0 1 40 44Z" fill="#fff" stroke="#0E4F4B" stroke-width="2.4" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="wen__text">
+      <span class="wen__title"><span class="wen__shine">Facing El-Niño</span></span>
+      <span class="wen__sub" aria-hidden="true"><span class="wen__roll">
+        <span>Rolling Report</span>
+        <span>Monsoon data by state</span>
+        <span>Work on the ground</span>
+        <span>Voices from the village</span>
+        <span>Rolling Report</span>
+      </span></span>
+      <span class="wen__cta">Read here<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </span>
+  </a>
+  <button class="wen__toggle" type="button" aria-controls="wen" aria-expanded="true" aria-label="Hide the El Niño report card">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+
+<style>
+.wen{
+  --y:#FFC331; --t:#0E4F4B; --t-2:#0A3B38; --o:#FD7E14;
+  position:fixed; right:0; top:50%; z-index:999;
+  transform:translate(0,-50%);
+  font-family:inherit; line-height:1.15;
+  animation:wenIn .6s cubic-bezier(.2,.9,.3,1.2) 1.2s both;
+  transition:transform .35s cubic-bezier(.3,.8,.3,1);
+}
+.wen__card{
+  display:flex; align-items:center; gap:16px; width:320px; padding:14px 18px 14px 16px;
+  background:var(--y); color:var(--t); text-decoration:none;
+  border-radius:18px 0 0 18px;
+  box-shadow:0 10px 30px rgba(10,59,56,.28), 0 2px 6px rgba(10,59,56,.18);
+  transition:box-shadow .2s ease, transform .2s ease;
+}
+.wen__card:hover{box-shadow:0 14px 38px rgba(10,59,56,.34), 0 2px 6px rgba(10,59,56,.2); transform:translateX(-4px)}
+.wen__card:focus-visible{outline:3px solid var(--t); outline-offset:3px}
+
+/* animated icon on a teal disc, so the orange and yellow flash pops */
+.wen__icon{position:relative; flex:none; display:grid; place-items:center; width:84px; height:84px; border-radius:50%;
+  background:radial-gradient(circle at 50% 45%, #17706A 0%, var(--t) 60%, var(--t-2) 100%);
+  box-shadow:0 0 0 3px #fff, 0 4px 12px rgba(10,59,56,.35);
+  animation:wenHalo 1.6s ease-in-out infinite}
+.wen__icon svg{position:relative; z-index:1; width:60px; height:60px; overflow:visible}
+.wen__ring{position:absolute; inset:0; border-radius:50%; border:3px solid var(--o); opacity:0;
+  animation:wenRing 2.4s ease-out infinite}
+.wen__ring--2{animation-delay:.8s; border-color:#FFD43B}
+.wen__ring--3{animation-delay:1.6s}
+.wen__rays{transform-origin:20px 20px; animation:wenSpin 6s linear infinite, wenFlash 1.2s ease-in-out infinite}
+.wen__sun{transform-box:fill-box; transform-origin:center; animation:wenSun 1.2s ease-in-out infinite}
+.wen__cloud{animation:wenDrift 3s ease-in-out infinite}
+
+/* text */
+.wen__text{display:flex; flex-direction:column; min-width:0}
+.wen__card,.wen__toggle{font-family:inherit}
+.wen__title{font-size:23px; font-weight:800; letter-spacing:-.2px; white-space:nowrap}
+/* a band of light sweeps across the title every few seconds */
+.wen__shine{color:var(--t); background:linear-gradient(100deg, var(--t) 0 40%, #E8590C 46%, #C92A2A 50%, #E8590C 54%, var(--t) 60% 100%) 0 0/250% 100% no-repeat;
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:wenShine 3.5s ease-in-out infinite}
+/* the second line rolls through the page's sections and back to "Rolling Report" */
+.wen__sub{display:block; height:1.25em; overflow:hidden; font-size:15px; font-weight:700; margin-top:4px; line-height:1.25}
+.wen__roll{display:flex; flex-direction:column; animation:wenRoll 12s cubic-bezier(.7,0,.3,1) infinite}
+.wen__roll span{display:block; height:1.25em; white-space:nowrap}
+.wen__cta{display:inline-flex; align-items:center; gap:5px; margin-top:8px; font-size:13px; font-weight:700;
+  text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px; text-decoration-color:rgba(14,79,75,.35)}
+.wen__cta svg{width:15px; height:15px; animation:wenNudge 1.4s ease-in-out infinite}
+.wen__card:hover .wen__cta{text-decoration-color:var(--t)}
+.wen__card:hover .wen__cta svg{animation-duration:.7s}
+
+/* hide / show handle */
+.wen__toggle{position:absolute; left:-15px; top:-12px; width:30px; height:30px; padding:0; display:grid; place-items:center;
+  border:2px solid #fff; border-radius:50%; background:var(--t); color:#fff; cursor:pointer;
+  box-shadow:0 3px 10px rgba(10,59,56,.3); transition:background .2s}
+.wen__toggle svg{width:14px; height:14px}
+.wen__toggle:hover{background:var(--t-2)}
+.wen__toggle:focus-visible{outline:3px solid var(--o); outline-offset:2px}
+.wen.is-min{transform:translate(calc(100% - 30px),-50%)}
+.wen.is-min .wen__toggle{left:auto; right:calc(100% - 30px); top:50%; margin-top:-36px; width:30px; height:72px;
+  border-radius:12px 0 0 12px; border-right:0; background:var(--y); color:var(--t)}
+.wen.is-min .wen__toggle svg{transform:rotate(180deg)}
+.wen.is-min .wen__card{visibility:hidden; transition:visibility 0s .35s}
+
+@keyframes wenIn{from{transform:translate(110%,-50%)} to{transform:translate(0,-50%)}}
+@keyframes wenRing{0%{transform:scale(1); opacity:1} 100%{transform:scale(1.7); opacity:0}}
+@keyframes wenHalo{0%,100%{box-shadow:0 0 0 3px #fff, 0 4px 12px rgba(10,59,56,.35), 0 0 0 0 rgba(253,126,20,0)}
+  50%{box-shadow:0 0 0 3px #fff, 0 4px 12px rgba(10,59,56,.35), 0 0 22px 6px rgba(253,126,20,.55)}}
+@keyframes wenSpin{to{transform:rotate(360deg)}}
+@keyframes wenFlash{0%,100%{opacity:.55; stroke:#FFD43B} 50%{opacity:1; stroke:#FFF3BF}}
+@keyframes wenSun{0%,100%{transform:scale(1); filter:none} 50%{transform:scale(1.18); filter:drop-shadow(0 0 5px #FFD43B)}}
+@keyframes wenShine{0%{background-position:100% 0} 60%,100%{background-position:0 0}}
+@keyframes wenRoll{0%,22%{transform:translateY(0)} 25%,47%{transform:translateY(-1.25em)} 50%,72%{transform:translateY(-2.5em)} 75%,97%{transform:translateY(-3.75em)} 100%{transform:translateY(-5em)}}
+@keyframes wenNudge{0%,100%{transform:translateX(0)} 50%{transform:translateX(5px)}}
+@keyframes wenDrift{0%,100%{transform:translateX(0)} 50%{transform:translateX(-2.5px)}}
+
+@media (max-width:767px){
+  .wen__card{width:214px; gap:10px; padding:10px 12px 10px 12px; border-radius:14px 0 0 14px}
+  .wen__icon{width:54px; height:54px}
+  .wen__icon svg{width:38px; height:38px}
+  .wen__title{font-size:16px}
+  .wen__sub{font-size:11.5px; margin-top:2px}
+  .wen__cta{display:none}
+  .wen__toggle{width:26px; height:26px; left:-13px; top:-10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .wen,.wen__icon,.wen__ring,.wen__rays,.wen__sun,.wen__cloud,.wen__shine,.wen__roll,.wen__cta svg{animation:none}
+  .wen__ring{opacity:0}
+  .wen,.wen__card,.wen__toggle,.wen__cta svg{transition:none}
+}
+</style>
+
+<script>
+(function(){
+  var box=document.getElementById('wen'); if(!box) return;
+  var btn=box.querySelector('.wen__toggle');
+  function set(min){
+    box.classList.toggle('is-min',min);
+    btn.setAttribute('aria-expanded',String(!min));
+    btn.setAttribute('aria-label',min?'Show the El Niño report card':'Hide the El Niño report card');
+    try{sessionStorage.setItem('wenMin',min?'1':'0')}catch(e){}
+  }
+  try{if(sessionStorage.getItem('wenMin')==='1'){box.style.animation='none';set(true)}}catch(e){}
+  btn.addEventListener('click',function(){set(!box.classList.contains('is-min'))});
+})();
+</script>
